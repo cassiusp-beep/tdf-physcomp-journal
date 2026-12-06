@@ -79,7 +79,7 @@ This week the design changed because of a real print instead of a CAD check. The
 
 The part I'm proud of is that I spotted the fix myself. The laser-cut ply shell already wraps the box and hides the inside, so I asked for interior supports instead of reprinting the walls. Working it through with Claude Code, the walls' only real job (holding up the lower guide plate) moved to 4 small printed posts (about 4 hours), and both guide plates became laser-cut ply, which stays flat. The Fusion check then caught a wire tunnel that was too short before I printed it.
 
-I also learned to say when I'm lost. When the laser folder had nine cut files and a test strip, I said I didn't know what the options were for, and it became two clearly named files. When "two layers" didn't make sense to me, I asked for an axon drawing, and the exploded view made it click: the layers are glued into one plate first. My computer running out of memory froze Fusion once, so heavy CAD and other big jobs should not run at the same time.
+I also learned to say when I'm lost. When the laser folder had three kerf folders, three hole sizes and a test strip, I said I didn't know what the options were for, and it became two clearly named files. When "two layers" didn't make sense to me, I asked for an axon drawing, and the exploded view made it click: the layers are glued into one plate first. My computer running out of memory froze Fusion once, so heavy CAD and other big jobs should not run at the same time.
 
 The lesson: print the smallest part that does the job, let the laser cutter make the flat parts, and ask for a picture when words aren't enough.
 
