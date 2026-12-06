@@ -167,7 +167,11 @@ TODO (Cassius): add a Tinkercad or Fritzing schematic export if the assignment n
 
 ## Results and reflection
 
-TODO (Cassius): rewrite this in your own words, and add what you think of the bench test. The facts so far: the data side is proven and the motor now runs. The firmware fetched iNaturalist once a minute for 3 hours with 180 of 180 successes, and on Dec 4 it joined a third network, read 104.5 obs/min and switched the motor to the okay tier. On the bench, my mistake was reading a safety rule too literally (no 12 V, so no motion), and the second problem was a current limit set too low, which looked like a wiring fault. Swapping wires made it worse, so the lesson is to change one thing at a time. The okay tier twitched at 6 and 8 rpm and ran smoothly at 12, so the tier values came from the real motor and not from my first guess. Still untested: Berkeley-IoT on campus, a long run of the motor, and the motor inside the finished box.
+The data side is proven and the motor now runs. The firmware fetched iNaturalist once a minute for 3 hours with 180 of 180 successes, and on Dec 4 it joined a third network, read 104.5 obs/min and moved the motor to the okay tier.
+
+The bench test humbled me a bit. I worked through it with Claude Code as a coach, and I was the hands: it read the serial log and changed the firmware, and I wired, watched and reported back. The first "failure" was mine. I read "never connect the motor while the 12 V adapter is plugged in" as "never plug in 12 V", so the board was sending perfect steps to a motor with no power. Then I had no multimeter, so I asked for the steps "like a 3rd grader", and that is how I found the coil pairs by feel and fixed the current limit a quarter turn at a time. When I swapped two wires on a guess, the shaking got worse, which taught me to change one thing at a time and to describe exactly what I see ("it only wiggles", "green twitches") instead of guessing at the cause. Those plain descriptions are what pointed to resonance, so the okay tier is now 12 rpm because the real motor said so, not because of my first number.
+
+Still untested: Berkeley-IoT on campus, a long motor run, and the motor inside the finished box. One small habit to keep: a loose breadboard lead stopped the motor once, so for the showcase every motor wire gets tinned and taped.
 
 ## Sources
 

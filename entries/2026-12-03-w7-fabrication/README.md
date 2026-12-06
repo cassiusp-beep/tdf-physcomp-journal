@@ -73,7 +73,15 @@ Not required for a fabrication entry [C16; C18]. The wiring and firmware are in 
 
 ## Results and reflection
 
-TODO (Cassius): rewrite this in your own words after Dec 2 and 3, with the measured coupon fits and what the demo showed. The facts so far: the design went through three redesigns before any part was printed, each one driven by a check in CAD instead of a failed print: square pins that would rack, a screw-and-insert frame that over-constrained the pins, and a printed case that took 12.5 hours of printing. Then a fourth change came from a real print: the 4 walls (about 20 hours) warped, the base printed flat, and the motor mount's snap tabs snapped off. I answered by moving the walls' only job to 4 small printed posts (about 4 hours) and making both guide plates from laser-cut ply, and the Fusion check caught a too-short wire tunnel before it was printed. Large flat or thin PLA parts warp and small snap tabs break, so the lesson is to print the smallest part that does the job and let the laser cutter make the flat ones. The CAD sweep shows no collisions and no torque problem, but a render cannot show friction, warping or whether the snap fits hold. That is what coupon 1 and the Dec 2 build day have to answer, and I have only one build day before the demo because I am printing remotely until then.
+TODO (Cassius): add the measured coupon fits and how the Dec 3 demo went.
+
+This week the design changed because of a real print instead of a CAD check. The design went through three redesigns before anything was printed (square pins that would rack, a screw-and-insert frame that over-constrained the pins, and a printed case that took 12.5 hours), all caught in Fusion. Then the 4 printed walls (about 20 hours) came out warped, the base printed flat, and the motor mount's snap tabs snapped off.
+
+The part I'm proud of is that I spotted the fix myself. The laser-cut ply shell already wraps the box and hides the inside, so I asked for interior supports instead of reprinting the walls. Working it through with Claude Code, the walls' only real job (holding up the lower guide plate) moved to 4 small printed posts (about 4 hours), and both guide plates became laser-cut ply, which stays flat. The Fusion check then caught a wire tunnel that was too short before I printed it.
+
+I also learned to say when I'm lost. When the laser folder had nine cut files and a test strip, I said I didn't know what the options were for, and it became two clearly named files. When "two layers" didn't make sense to me, I asked for an axon drawing, and the exploded view made it click: the layers are glued into one plate first. My computer running out of memory froze Fusion once, so heavy CAD and other big jobs should not run at the same time.
+
+The lesson: print the smallest part that does the job, let the laser cutter make the flat parts, and ask for a picture when words aren't enough.
 
 ## Sources
 
