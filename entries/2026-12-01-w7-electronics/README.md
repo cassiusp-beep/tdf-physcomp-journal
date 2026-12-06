@@ -14,7 +14,7 @@ status: draft
 **Week 7 · Electronics · Tue Dec 1, 2026**
 Lecture: TODO (Cassius): add the Dec 1 deck to [sources/lecture-slides.md](../../sources/lecture-slides.md) if one is posted, cite its key here and fill in `slides:` above. Until then the timeline comes from [C25](../../sources/lecture-slides.md).
 
-> DRAFT written ahead of class from my Project 2 process log (Nov 27 and 28). Everything below the "TODO" lines still needs real material from Dec 1 and Dec 2. No photo, measurement or motor result in this draft is from the physical build yet.
+> DRAFT, updated Sat Dec 5. The first half was written ahead of class from my Project 2 process log (Nov 27 and 28). The motor bench test and the Wi-Fi and battery work below (section 6) are real results from Fri Dec 4. I planned the bench test for Wed Dec 2, but it actually happened on Dec 4, and I did not test on Berkeley-IoT. The lines marked TODO are still missing.
 
 ## Assignment
 
@@ -52,9 +52,23 @@ This was on home Wi-Fi. **https and NTP are not yet confirmed on Berkeley-IoT.**
 
 **5. Motor driver (Nov 27, not yet run).** The motor is a NEMA-17 (12 V, 350 mA) on an A4988 driver, because the Jacobs store did not carry the 28BYJ-48 and Adafruit's version has about a quarter of the torque (DECISIONS 006 and 007). The firmware uses FastAccelStepper, which makes the step pulses with the ESP32's RMT hardware so Wi-Fi cannot stall them. The three tiers turn the camshaft at 2, 6 and 20 rpm, which is 213, 640 and 2133 steps per second at 1/16 microstepping through a 2:1 gear pair. **This code compiles but has not run on the motor yet.**
 
-TODO (Cassius, Wed Dec 2): wire it, set the current limit, run `pio run -e motortest`, and record the real step rates, whether the motor stalls or buzzes at FAST, and what the serial log says. Replace this paragraph with what happened.
+**6. Bench test of the motor, Fri Dec 4 (planned for Dec 2, done two days late).**
 
-TODO (Cassius, Wed Dec 2): flash the board on Berkeley-IoT, confirm the https fetch and NTP work there, and save a serial log in `media/`.
+*First run, no motor movement.* I flashed `pio run -e motortest`. The serial log showed the target and the actual step rates agreeing: slow 213.3, okay 640 and FAST 2133.3 steps per second, with brief off readings such as 1395.7 and 582.4 during the speed ramps. But the motor did not turn. The 12 V adapter was not plugged in. I had misread my own rule, "never connect the motor with 12 V in", as "never plug in 12 V".
+
+*Finding the coil pairs.* I have no multimeter. I found the pairs by shorting two leads together and feeling the shaft: when two leads of the same coil touch, the shaft gets bumpy and harder to turn. The pairs are red with yellow, and green with grey. I wired red to 1A, yellow to 1B, green to 2A and grey to 2B.
+
+*Buzzing, then turning.* With 12 V in, the motor buzzed and a tape flag on the shaft only wiggled. Swapping yellow and green made it worse, so I swapped them back. What fixed it was turning the A4988 current-limit pot up in quarter turns: after one of them the motor turned. The current limit had been too low. I wrote the reasoning into `docs/WIRING.md`: this 12 V motor has about 34 ohm per coil, so it cannot draw more than about 0.35 A at 12 V. Without a meter, the risk is too little current, not too much. The driver chip stayed only slightly warm.
+
+*The three tiers on the real motor.* Blue (slow) crept smoothly: about half a turn in 9 s, close to the expected 15 s per turn, which confirmed 1/16 microstepping. Orange (FAST) ran smoothly. Green (okay) twitched back and forth at a camshaft speed of 6 rpm, and still at 8 rpm, which I read as motor resonance. At 12 rpm it twitched briefly while accelerating and then ran smoothly. So the okay tier is now 12 rpm, which is a wave every 5 s instead of every 10 s (firmware commit 6b7ef34 in the project repo, `src/tier.h`).
+
+*A loose wire.* Later the red motor lead slipped out of the breadboard and the motor stopped. I reseated it and secured the leads (tinned or taped).
+
+**7. Wi-Fi, Dec 4.** From where I was, the board could not join Berkeley-IoT or my home network (status 6, alternating every 15 s). I added support for a third saved network in the firmware (commit 2bc8ae5). It joined that third network with a signal of -58 dBm, NTP was valid, and then live data came in: `iNat: 104.5 obs/min (3136 in 30 min) -> okay`. The motor switched to the okay tier at camshaft 12 rpm (1280 steps/s). The fetch returned HTTP 200 in about 600 to 730 ms, with heap at about 191 KB. **Berkeley-IoT on campus is still untested.**
+
+TODO (Cassius): flash the board on Berkeley-IoT, confirm the https fetch and NTP work there, and save a serial log in `media/`.
+
+**8. Battery.** An Adafruit 3.7 V 2000 mAh LiPo plugs into the Feather's BAT socket. It is for the LED only: it powers the board, Wi-Fi and LED, never the motor. The firmware reads the battery voltage and blinks red twice every 5 s below 3.55 V. With no LiPo plugged in the log showed `batt 4.22 V 100%`, which is the charger output and harmless. With the LiPo plugged in and the CHG LED on, it read 4.05 V 85% while charging.
 
 ## Media
 
@@ -68,10 +82,15 @@ These GIFs are CAD renders of simulated positions from Fusion, not video or phot
 
 The gear close-up matters for the electronics: the 2:1 gears are why the step rates above are twice the camshaft's.
 
-TODO (Cassius): real media from Dec 1 and 2, in `media/`:
-- a photo of the A4988 wiring with the capacitor, the 12 V jack and the Feather
-- a photo or screenshot of the serial log showing `[AD] iNat: ... obs/min ... -> tier`
-- a video of the LED breathing at the three tiers, or of the motor at three speeds (H.264 MP4 under 20 MB)
+These two are real photos of my breadboard from the bench test on Dec 4. Top view: the Feather ESP32 V2 sits on the right with the USB-C cable plugged in and its onboard LED lit green. The A4988 driver is on the left with the 100 uF capacitor standing on top of it. The motor leads (red, yellow, grey and green) come in at the bottom left.
+
+![Top view of the breadboard: Feather ESP32 V2 on the right with USB-C plugged in, the A4988 on the left with the 100 uF capacitor on top, and the motor leads coming in at the bottom left.](media/breadboard_top.jpg)
+
+![Side view of the same breadboard from the long edge, with the Feather's onboard LED lit orange and the jumper wires to the A4988 on the left.](media/breadboard_side.jpg)
+
+TODO (Cassius): add a video of the motor running, saved as `media/motor_tiers.mov` (then convert to H.264 MP4 under 20 MB if the checker needs it). It should show the tape flag on the shaft turning while the LED is blue (slow), green (okay) and orange (FAST).
+
+TODO (Cassius): add a photo or screenshot of the serial log showing `[AD] iNat: ... obs/min ... -> tier` (I have the text from Dec 4 but no saved image).
 
 ## Code and circuit
 
@@ -128,11 +147,13 @@ Power side:
 
 The current limit is set with the trim pot before the motor is connected: about 0.19 V at the pot for R068 sense resistors, or 0.28 V for R100. The 100 uF 16 V capacitor in the kit is a trap at 12 V, so I use the 25 V one. Power order: Feather on USB-C first, the 12 V adapter last.
 
-TODO (Cassius): add a photo of the real breadboard to this section (or a Tinkercad or Fritzing schematic export, which is what the checker and the assignment ask for as a "circuit diagram" [C17, slide 28]), and correct this table if the real wiring differs.
+The real breadboard is in the two photos above ([top view](media/breadboard_top.jpg)). Corrections from the bench: I found the coil pairs without a multimeter, by shorting two leads and feeling the shaft get harder to turn (red with yellow, green with grey), wired as red 1A, yellow 1B, green 2A, grey 2B. The "Never connect or disconnect the motor while the 12 V adapter is plugged in" rule means do not move the motor wires with 12 V on. It does not mean leave 12 V unplugged while testing. The battery (section 8) goes on the BAT socket and is not in the table.
+
+TODO (Cassius): add a Tinkercad or Fritzing schematic export if the assignment needs a drawn "circuit diagram" [C17, slide 28]. The photos show the real wiring, but they are not a schematic.
 
 ## Results and reflection
 
-TODO (Cassius): rewrite this in your own words after Dec 1 and 2. The facts so far, from the logs: the data side is proven and the motor side is not. The firmware fetched iNaturalist once a minute for 3 hours with 180 of 180 successes and steady memory, and the LED showed FAST throughout, because the rate stayed at 142 to 183 per minute on a Saturday evening at home. That tells me the pipeline is solid, but not what a showcase visitor will see, since my threshold evidence came from weekday afternoons and I have not tested on Berkeley-IoT. The motor, the driver wiring and the real step rates are still untested, and the A4988 is the part that can hurt the hardware if I wire it wrong, so the Dec 2 build day starts with the checklist in `docs/WIRING.md`.
+TODO (Cassius): rewrite this in your own words, and add what you think of the bench test. The facts so far: the data side is proven and the motor now runs. The firmware fetched iNaturalist once a minute for 3 hours with 180 of 180 successes, and on Dec 4 it joined a third network, read 104.5 obs/min and switched the motor to the okay tier. On the bench, my mistake was reading a safety rule too literally (no 12 V, so no motion), and the second problem was a current limit set too low, which looked like a wiring fault. Swapping wires made it worse, so the lesson is to change one thing at a time. The okay tier twitched at 6 and 8 rpm and ran smoothly at 12, so the tier values came from the real motor and not from my first guess. Still untested: Berkeley-IoT on campus, a long run of the motor, and the motor inside the finished box.
 
 ## Sources
 

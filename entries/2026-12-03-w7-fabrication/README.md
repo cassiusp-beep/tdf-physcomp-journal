@@ -14,7 +14,7 @@ status: draft
 **Week 7 · Fabrication · Thu Dec 3, 2026**
 Lecture: TODO (Cassius): add the Dec 3 deck to [sources/lecture-slides.md](../../sources/lecture-slides.md) if one is posted, cite its key and fill in `slides:` above. The demo date comes from [C24](../../sources/lecture-slides.md).
 
-> DRAFT written ahead of class from my Project 2 process log and DECISIONS file (Nov 27 and 28). It describes the design and the CAD checks only. Nothing here has been printed, cut or assembled yet, and the sections marked TODO need real photos and measurements from Dec 2 and 3.
+> DRAFT, updated Sat Dec 5. The first half was written ahead of class from my Project 2 process log and DECISIONS file (Nov 27 and 28). Since then the parts have been printed, and the 4 printed walls came out warped, which changed the design (section "Dec 5 pivot" below). I do not yet have photos of the printed parts or notes on the demo, so the sections marked TODO still need those.
 
 ## Assignment
 
@@ -34,7 +34,19 @@ TODO (Cassius): add what the demo asked for, with the slide number, and how it w
 
 **Checks in CAD.** In Fusion, with 59 user parameters (fit values first), a sweep of the camshaft from 0 to 360 degrees in 15 degree steps found no collisions across all 47 parts, and the measured pin rise matched the expected rise to 0.000 mm. The gears are real involute gears (module 1.5, 60 and 30 teeth). The first design had 0.12 mm backlash and a minimum tooth gap of 0.056 mm. The current design uses a gear backlash of 0.25 plus a printed mesh gauge, and a 36-position mesh check found 0 interference and a minimum tooth gap of 0.117 mm per side. My first sweep was wrong because Fusion had grounded the shaft, so it did not turn. I threw those rows out and reran it. Moving mass is about 192 g and the worst-case load is 0.40 N cm at the motor, so friction is the risk, not torque.
 
+**Dec 5 pivot: wood guide plates and printed posts (DECISIONS 012).** The 4 printed walls, a print of about 20 hours, came out warped. The base printed flat, and the motor mount's snap tabs snapped off (I will glue it after the mesh gauge sets the gear distance). The walls had one real structural job, carrying the lower guide plate. The laser-cut 1/8 in ply shell already wraps the box well and hides the inside, so I moved that job to 4 printed base posts, 24 x 14 mm and 153 mm tall, one at the middle of each edge. Each post has a small peg on top that goes into the plate's column hole from below, and a lip at the foot that drops into the old wall step, so the four posts locate themselves and centre the plate. The east post has a wire tunnel over the motor-wire groove. Both guide plates are now 2-layer laser-cut ply laminates instead of printed plates: they stay flat, the holes are more accurate, and the stem fit is 0.25 mm per side (I pick it on the day from a test strip with 0.15, 0.25 and 0.35). I considered reprinting the walls, but they might warp again, and wooden posts would need drilling and jigs on the day.
+
+I checked the new parts in Fusion before printing. There were no collisions through a full camshaft turn in 15 degree steps, nor over the full bar and pin travel. That check also caught that the east tunnel was too short: the wire groove reaches a radius of 107.55 mm, so I widened the tunnel to 108.5 mm before printing. The cost is gluing time on the build day, and the lid now rests only on the 4 upper columns, about 0.7 mm higher than before.
+
+Plan: print P19 (the 4 posts, about 4 hours), laser cut on Sun Dec 6, assemble on Mon Dec 7, showcase on Tue Dec 8.
+
 ## Media
+
+These two are renders, not photos. The first is a diagram of the new stack: the base, the 4 posts, the two laminated plates and the columns, pulled apart, with a close-up of one corner hole. The second is a Fusion screenshot of the model with the posts and the ply plates in place, shell and lid hidden.
+
+![Exploded diagram of the new stack: base, 4 printed posts, the lower plate (two glued ply layers), the lower columns, the upper plate and the upper columns. A close-up shows one corner hole, with the post peg pushing up and the column peg coming down into the same hole.](media/guide_stack_axon.png)
+
+![Fusion screenshot of the box with the shell and lid hidden, showing the coloured pins through the two ply plates, which sit on the printed base posts above the camshaft and motor.](media/guide_posts_fusion.png)
 
 These GIFs are CAD renders of simulated positions driven through the Fusion joints, not video of the real object.
 
@@ -45,6 +57,7 @@ These GIFs are CAD renders of simulated positions driven through the Fusion join
 The other three GIFs (the closed box, the open box and the gear close-up) are in [W7 E1](../2026-12-01-w7-electronics/README.md#media).
 
 TODO (Cassius): real photos, in `media/`:
+- the warped printed walls next to the flat base (this is the evidence for the pivot)
 - the printed fit coupon 1 with calipers, showing the measured fit
 - the one-line rig, or one assembled line of cams, turned by hand
 - the laser-cut shell and lid, dry-fitted and then glued
@@ -56,7 +69,7 @@ Not required for a fabrication entry [C16; C18]. The wiring and firmware are in 
 
 ## Results and reflection
 
-TODO (Cassius): rewrite this in your own words after Dec 2 and 3, with the measured coupon fits and what the demo showed. The facts so far: the design went through three redesigns before any part was printed, each one driven by a check in CAD instead of a failed print: square pins that would rack, a screw-and-insert frame that over-constrained the pins, and a printed case that took 12.5 hours of printing. The CAD sweep shows no collisions and no torque problem, but a render cannot show friction, warping or whether the snap fits hold. That is what coupon 1 and the Dec 2 build day have to answer, and I have only one build day before the demo because I am printing remotely until then.
+TODO (Cassius): rewrite this in your own words after Dec 2 and 3, with the measured coupon fits and what the demo showed. The facts so far: the design went through three redesigns before any part was printed, each one driven by a check in CAD instead of a failed print: square pins that would rack, a screw-and-insert frame that over-constrained the pins, and a printed case that took 12.5 hours of printing. Then a fourth change came from a real print: the 4 walls (about 20 hours) warped, the base printed flat, and the motor mount's snap tabs snapped off. I answered by moving the walls' only job to 4 small printed posts (about 4 hours) and making both guide plates from laser-cut ply, and the Fusion check caught a too-short wire tunnel before it was printed. Large flat or thin PLA parts warp and small snap tabs break, so the lesson is to print the smallest part that does the job and let the laser cutter make the flat ones. The CAD sweep shows no collisions and no torque problem, but a render cannot show friction, warping or whether the snap fits hold. That is what coupon 1 and the Dec 2 build day have to answer, and I have only one build day before the demo because I am printing remotely until then.
 
 ## Sources
 
@@ -64,4 +77,4 @@ TODO (Cassius): rewrite this in your own words after Dec 2 and 3, with the measu
 - [C24] 2026 TDF - PhysComp class 24 - Work Session (prototype demo date)
 - [C25] 2026 TDF - PhysComp class 25 - Work Session (showcase and documentation dates)
 - [C16] and [C18] fabrication entry requirements
-- DECISIONS 004, 008, 009 and 011, Ambient Display repo
+- DECISIONS 004, 008, 009, 011 and 012, Ambient Display repo
