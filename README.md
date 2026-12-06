@@ -24,8 +24,8 @@ The table rebuilds itself on every push. "Missing" lists the required parts an e
 | 2026-11-17 | 5 | Electronics | [W5 E1: ESP32 and web APIs](entries/2026-11-17-w5-electronics/README.md) | C23 | ready | none |
 | 2026-11-19 | 5 | Fabrication | [W5 E2: Enclosures and heat-set inserts](entries/2026-11-19-w5-fabrication/README.md) | C24 | ready | none |
 | 2026-11-24 | 6 | Electronics | [W6 E1: Getting the ESP32 online](entries/2026-11-24-w6-electronics/README.md) | C25 | ready | video |
-| 2026-12-01 | 7 | Electronics | [W7 E1: iNaturalist firmware, LED tiers and the first mechanism renders](entries/2026-12-01-w7-electronics/README.md) |  | draft | none |
-| 2026-12-03 | 7 | Fabrication | [W7 E2: The wave box, laser-cut case and prototype demo](entries/2026-12-03-w7-fabrication/README.md) |  | draft | none |
+| 2026-12-01 | 7 | Electronics | [W7 E1: iNaturalist firmware, LED tiers and the first mechanism renders](entries/2026-12-01-w7-electronics/README.md) |  | ready | none |
+| 2026-12-03 | 7 | Fabrication | [W7 E2: The wave box, laser-cut case and prototype demo](entries/2026-12-03-w7-fabrication/README.md) |  | ready | none |
 <!-- INDEX:END -->
 
 ## Deadlines
