@@ -88,9 +88,23 @@ These two are real photos of my breadboard from the bench test on Dec 4. Top vie
 
 ![Side view of the same breadboard from the long edge, with the Feather's onboard LED lit orange and the jumper wires to the A4988 on the left.](media/breadboard_side.jpg)
 
-TODO (Cassius): add a video of the motor running, saved as `media/motor_tiers.mov` (then convert to H.264 MP4 under 20 MB if the checker needs it). It should show the tape flag on the shaft turning while the LED is blue (slow), green (okay) and orange (FAST).
+These are real photos and phone videos from the bench test on the night of Dec 4.
 
-TODO (Cassius): add a photo or screenshot of the serial log showing `[AD] iNat: ... obs/min ... -> tier` (I have the text from Dec 4 but no saved image).
+![The parts laid out before wiring: the NEMA-17 in its printed motor mount with the tape flag on the shaft, the breadboard with the Feather and A4988, the 12 V adapter and inline jack, and the LiPo.](media/motor_parts_layout.jpg)
+
+![Close-up of the NEMA-17 seated in the printed motor mount, with its four leads (red, grey, yellow, green) coming out of the top.](media/motor_in_mount.jpg)
+
+![The bench setup with the LiPo connected to the Feather, the board's LED lit, and my hand on the motor.](media/motor_test_lipo.jpg)
+
+[Video: motor bench test, part 1 (MP4, 10 s)](media/motor_running_1.mp4). The breadboard with the LED green, then the motor in my hand with the tape flag on the shaft. Filmed right after the board joined Wi-Fi and pulled live iNaturalist data, so this is the okay tier (camshaft 12 rpm).
+
+[Video: motor bench test, part 2 (MP4, 20 s)](media/motor_running_2.mp4). The motor in its printed mount on the desk with the tape flag, the breadboard with the LED lit, and the LiPo beside it.
+
+TODO (Cassius): check these two captions against what the videos show, and add a clip of all three tiers (blue, green, orange) if you film one with the motor test firmware.
+
+The serial log at that moment, cropped from my phone video of the laptop screen (I cut the lines above it, which name my Wi-Fi networks). The battery reading here is the charger's output, because the LiPo was not plugged in yet:
+
+![Serial log: clock valid 2026-12-05 07:11:29 UTC, fetch HTTP 200 in 727 ms, then iNat: 104.5 obs/min (3136 in 30 min) -> okay.](media/serial_log_live_data.png)
 
 ## Code and circuit
 

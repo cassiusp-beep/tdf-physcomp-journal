@@ -56,10 +56,14 @@ These GIFs are CAD renders of simulated positions driven through the Fusion join
 
 The other three GIFs (the closed box, the open box and the gear close-up) are in [W7 E1](../2026-12-01-w7-electronics/README.md#media).
 
+This one is a real photo, from the night of Dec 2: the printed parts dry-fitted on the base. The 7 cams and the 60-tooth gear are on the 8 mm rod between the two bearing blocks, the motor sits in its mount below the gear with the 30-tooth pinion lying loose beside it, and the 16 pins stand in their caps behind, with fit coupon 1 at the back right.
+
+![Printed parts dry-fitted on the base: the camshaft with 7 cams and the 60T gear between two rainbow bearing blocks, the NEMA-17 in its mount under the gear, the loose 30T pinion, 16 pink pins standing in their rainbow caps, and the fit coupon behind.](media/printed_parts_dryfit.jpg)
+
 TODO (Cassius): real photos, in `media/`:
 - the warped printed walls next to the flat base (this is the evidence for the pivot)
 - the printed fit coupon 1 with calipers, showing the measured fit
-- the one-line rig, or one assembled line of cams, turned by hand
+- one assembled line of cams, turned by hand (the dry-fit photo above shows the stack, not it turning)
 - the laser-cut shell and lid, dry-fitted and then glued
 - the finished box, and a video of it running at the three speeds if it works by Dec 3
 
