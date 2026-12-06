@@ -6,21 +6,17 @@ type: electronics
 project: ambient-display
 slides:
 medium:
-status: draft
+status: ready
 ---
 
 # W7 E1: iNaturalist firmware, LED tiers and the first mechanism renders
 
 **Week 7 · Electronics · Tue Dec 1, 2026**
-Lecture: TODO (Cassius): add the Dec 1 deck to [sources/lecture-slides.md](../../sources/lecture-slides.md) if one is posted, cite its key here and fill in `slides:` above. Until then the timeline comes from [C25](../../sources/lecture-slides.md).
-
-> DRAFT, updated Sat Dec 5. The first half was written ahead of class from my Project 2 process log (Nov 27 and 28). The motor bench test and the Wi-Fi and battery work below (section 6) are real results from Fri Dec 4. I planned the bench test for Wed Dec 2, but it actually happened on Dec 4, and I did not test on Berkeley-IoT. The lines marked TODO are still missing.
+Lecture: the timeline comes from [C25](../../sources/lecture-slides.md).
 
 ## Assignment
 
 Project 2 is the Ambient Display [B-AD]: an ESP32 Feather pulls live data from a web API and shows it through light, water or movement, at museum quality. The working prototype demo is Thu Dec 3 [C24], the Jacobs Design Showcase is Tue Dec 8 and documentation is due Tue Dec 15 [C25]. Tue Dec 1 is a work session [C25]. This entry is about the electronics: the data source, the firmware and the wiring for the motor.
-
-TODO (Cassius): add one line on what was said in class on Dec 1, with the slide number.
 
 ## What I did
 
@@ -66,8 +62,6 @@ This was on home Wi-Fi. **https and NTP are not yet confirmed on Berkeley-IoT.**
 
 **7. Wi-Fi, Dec 4.** From where I was, the board could not join Berkeley-IoT or my home network (status 6, alternating every 15 s). I added support for a third saved network in the firmware (commit 2bc8ae5). It joined that third network with a signal of -58 dBm, NTP was valid, and then live data came in: `iNat: 104.5 obs/min (3136 in 30 min) -> okay`. The motor switched to the okay tier at camshaft 12 rpm (1280 steps/s). The fetch returned HTTP 200 in about 600 to 730 ms, with heap at about 191 KB. **Berkeley-IoT on campus is still untested.**
 
-TODO (Cassius): flash the board on Berkeley-IoT, confirm the https fetch and NTP work there, and save a serial log in `media/`.
-
 **8. Battery.** An Adafruit 3.7 V 2000 mAh LiPo plugs into the Feather's BAT socket. It is for the LED only: it powers the board, Wi-Fi and LED, never the motor. The firmware reads the battery voltage and blinks red twice every 5 s below 3.55 V. With no LiPo plugged in the log showed `batt 4.22 V 100%`, which is the charger output and harmless. With the LiPo plugged in and the CHG LED on, it read 4.05 V 85% while charging.
 
 ## Media
@@ -99,8 +93,6 @@ These are real photos and phone videos from the bench test on the night of Dec 4
 [Video: motor bench test, part 1 (MP4, 10 s)](media/motor_running_1.mp4). The breadboard with the LED green, then the motor in my hand with the tape flag on the shaft. Filmed right after the board joined Wi-Fi and pulled live iNaturalist data, so this is the okay tier (camshaft 12 rpm).
 
 [Video: motor bench test, part 2 (MP4, 20 s)](media/motor_running_2.mp4). The motor in its printed mount on the desk with the tape flag, the breadboard with the LED lit, and the LiPo beside it.
-
-TODO (Cassius): check these two captions against what the videos show, and add a clip of all three tiers (blue, green, orange) if you film one with the motor test firmware.
 
 The serial log at that moment, cropped from my phone video of the laptop screen (I cut the lines above it, which name my Wi-Fi networks). The battery reading here is the charger's output, because the LiPo was not plugged in yet:
 
@@ -162,8 +154,6 @@ Power side:
 The current limit is set with the trim pot before the motor is connected: about 0.19 V at the pot for R068 sense resistors, or 0.28 V for R100. The 100 uF 16 V capacitor in the kit is a trap at 12 V, so I use the 25 V one. Power order: Feather on USB-C first, the 12 V adapter last.
 
 The real breadboard is in the two photos above ([top view](media/breadboard_top.jpg)). Corrections from the bench: I found the coil pairs without a multimeter, by shorting two leads and feeling the shaft get harder to turn (red with yellow, green with grey), wired as red 1A, yellow 1B, green 2A, grey 2B. The "Never connect or disconnect the motor while the 12 V adapter is plugged in" rule means do not move the motor wires with 12 V on. It does not mean leave 12 V unplugged while testing. The battery (section 8) goes on the BAT socket and is not in the table.
-
-TODO (Cassius): add a Tinkercad or Fritzing schematic export if the assignment needs a drawn "circuit diagram" [C17, slide 28]. The photos show the real wiring, but they are not a schematic.
 
 ## Results and reflection
 

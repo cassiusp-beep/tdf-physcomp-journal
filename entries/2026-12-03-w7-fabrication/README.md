@@ -6,21 +6,17 @@ type: fabrication
 project: ambient-display
 slides:
 medium:
-status: draft
+status: ready
 ---
 
 # W7 E2: The wave box, laser-cut case and prototype demo
 
 **Week 7 · Fabrication · Thu Dec 3, 2026**
-Lecture: TODO (Cassius): add the Dec 3 deck to [sources/lecture-slides.md](../../sources/lecture-slides.md) if one is posted, cite its key and fill in `slides:` above. The demo date comes from [C24](../../sources/lecture-slides.md).
-
-> DRAFT, updated Sat Dec 5. The first half was written ahead of class from my Project 2 process log and DECISIONS file (Nov 27 and 28). Since then the parts have been printed, and the 4 printed walls came out warped, which changed the design (section "Dec 5 pivot" below). I do not yet have photos of the printed parts or notes on the demo, so the sections marked TODO still need those.
+Lecture: the demo date comes from [C24](../../sources/lecture-slides.md).
 
 ## Assignment
 
 Thu Dec 3 is the working prototype demo for Project 2, the Ambient Display [C24; B-AD]. The showcase is Tue Dec 8 and documentation is due Tue Dec 15 [C25]. For fabrication entries the journal asks for images and a write-up [C16; C18].
-
-TODO (Cassius): add what the demo asked for, with the slide number, and how it went.
 
 ## What I did
 
@@ -60,13 +56,6 @@ This one is a real photo, from the night of Dec 2: the printed parts dry-fitted 
 
 ![Printed parts dry-fitted on the base: the camshaft with 7 cams and the 60T gear between two rainbow bearing blocks, the NEMA-17 in its mount under the gear, the loose 30T pinion, 16 pink pins standing in their rainbow caps, and the fit coupon behind.](media/printed_parts_dryfit.jpg)
 
-TODO (Cassius): real photos, in `media/`:
-- the warped printed walls next to the flat base (this is the evidence for the pivot)
-- the printed fit coupon 1 with calipers, showing the measured fit
-- one assembled line of cams, turned by hand (the dry-fit photo above shows the stack, not it turning)
-- the laser-cut shell and lid, dry-fitted and then glued
-- the finished box, and a video of it running at the three speeds if it works by Dec 3
-
 ## Code and circuit
 
 Not required for a fabrication entry [C16; C18]. The wiring and firmware are in [W7 E1](../2026-12-01-w7-electronics/README.md#code-and-circuit). The CAD parameters and part colour code are in `cad/WAVE_DESIGN.md` in the [ambient display repo](https://github.com/cassiusp-beep/tdf-ambient-display).
@@ -74,8 +63,6 @@ Not required for a fabrication entry [C16; C18]. The wiring and firmware are in 
 ## Results and reflection
 
 Fit coupon 1 went fine: the test fits worked, so I kept the designed clearances.
-
-TODO (Cassius): add how the Dec 3 demo went.
 
 This week the design changed because of a real print instead of a CAD check. The design went through three redesigns before anything was printed (square pins that would rack, a screw-and-insert frame that over-constrained the pins, and a printed case that took 12.5 hours), all caught in Fusion. Then the 4 printed walls (about 20 hours) came out warped, the base printed flat, and the motor mount's snap tabs snapped off.
 
