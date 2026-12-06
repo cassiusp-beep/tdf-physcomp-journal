@@ -73,7 +73,9 @@ Not required for a fabrication entry [C16; C18]. The wiring and firmware are in 
 
 ## Results and reflection
 
-TODO (Cassius): add the measured coupon fits and how the Dec 3 demo went.
+Fit coupon 1 went fine: the test fits worked, so I kept the designed clearances.
+
+TODO (Cassius): add how the Dec 3 demo went.
 
 This week the design changed because of a real print instead of a CAD check. The design went through three redesigns before anything was printed (square pins that would rack, a screw-and-insert frame that over-constrained the pins, and a printed case that took 12.5 hours), all caught in Fusion. Then the 4 printed walls (about 20 hours) came out warped, the base printed flat, and the motor mount's snap tabs snapped off.
 
