@@ -27,6 +27,7 @@ The table rebuilds itself on every push. "Missing" lists the required parts an e
 | 2026-12-01 | 7 | Electronics | [W7 E1: iNaturalist firmware, LED tiers and the first mechanism renders](entries/2026-12-01-w7-electronics/README.md) |  | ready | none |
 | 2026-12-03 | 7 | Fabrication | [W7 E2: The wave box, laser-cut case and prototype demo](entries/2026-12-03-w7-fabrication/README.md) |  | ready | none |
 | 2026-12-08 | 8 | Electronics | [Week 8 Electronics](entries/2026-12-08-w8-electronics/README.md) |  | draft | video, images, code, write-up |
+| 2026-12-10 | 8 | Fabrication | [Week 8 Fabrication](entries/2026-12-10-w8-fabrication/README.md) |  | draft | images, write-up |
 <!-- INDEX:END -->
 
 ## Deadlines
