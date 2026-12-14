@@ -36,7 +36,11 @@ TODO (Cassius): add a few lines in your own words about the showcase: how people
 
 ## Media
 
-TODO (Cassius): showcase video and photos from `../showcase_media/` go here (the entry needs a video). Check that no screen in them shows a Wi-Fi network name.
+Real phone footage from the Jacobs Design Showcase, Tue Dec 8 (sound removed).
+
+![The finished Wave Box on its showcase table: the laser-cut ply shell with finger joints and the engraved "Wave Box / Cassius Palacio, TDF PhysComp, Dec 2026", and the 16 coloured pins standing at different heights through the lid as the diagonal wave passes.](media/showcase_box_on_table.jpg)
+
+[Video: the wave running at the showcase, shell on (MP4, 3 s)](media/showcase_wave_running.mp4). Filmed at 11:55 am, during setup. The pins rise and fall along the diagonals on live iNaturalist data.
 
 Serial log excerpts (network names removed):
 

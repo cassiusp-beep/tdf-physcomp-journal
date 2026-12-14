@@ -66,7 +66,13 @@ TODO (Cassius): one or two lines on the real build: what was fiddly, what you gl
 
 ## Media
 
-TODO (Cassius): showcase photos of the finished box (a hero shot on a neutral background if you have one) and a video of the wave running, from `../showcase_media/`.
+Real phone footage from the showcase, Tue Dec 8, about 1 pm (sound removed, cropped to the table).
+
+![The box with its shell lifted off at the showcase: the coloured pins on top, the guide plates, the pink cams on the camshaft and the motor side, with the empty ply shell standing behind it.](media/showcase_mechanism_open.jpg)
+
+[Video: the mechanism running with the shell off (MP4, 2 s)](media/showcase_mechanism_open.mp4). The camshaft turns and the pins move through the two guide plates.
+
+The finished box with the shell on is in [W8 E1](../2026-12-08-w8-electronics/README.md#media).
 
 ## Code and circuit
 
