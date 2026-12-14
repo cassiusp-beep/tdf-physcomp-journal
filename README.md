@@ -26,8 +26,8 @@ The table rebuilds itself on every push. "Missing" lists the required parts an e
 | 2026-11-24 | 6 | Electronics | [W6 E1: Getting the ESP32 online](entries/2026-11-24-w6-electronics/README.md) | C25 | ready | video |
 | 2026-12-01 | 7 | Electronics | [W7 E1: iNaturalist firmware, LED tiers and the first mechanism renders](entries/2026-12-01-w7-electronics/README.md) |  | ready | none |
 | 2026-12-03 | 7 | Fabrication | [W7 E2: The wave box, laser-cut case and prototype demo](entries/2026-12-03-w7-fabrication/README.md) |  | ready | none |
-| 2026-12-08 | 8 | Electronics | [Week 8 Electronics](entries/2026-12-08-w8-electronics/README.md) |  | draft | video, images, code, write-up |
-| 2026-12-10 | 8 | Fabrication | [Week 8 Fabrication](entries/2026-12-10-w8-fabrication/README.md) |  | draft | images, write-up |
+| 2026-12-08 | 8 | Electronics | [W8 E1: the motor that kept stopping, two speeds, and the showcase](entries/2026-12-08-w8-electronics/README.md) |  | draft | video, images |
+| 2026-12-10 | 8 | Fabrication | [W8 E2: laser-cut guide plates, a backup set of laser posts, and the final build](entries/2026-12-10-w8-fabrication/README.md) |  | draft | none |
 <!-- INDEX:END -->
 
 ## Deadlines
