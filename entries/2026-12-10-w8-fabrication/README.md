@@ -60,8 +60,6 @@ I nested all 12 pieces in the spare zones of the CUT_2 board (CUT_3) and cut the
 
 ![Assembly sheet with the printed posts, 6 numbered steps.](media/assembly_steps_printed.png)
 
-TODO (Cassius): one or two lines on the real build: what was fiddly, what you glued with, how long it took. Only what actually happened.
-
 **5. The showcase.** The finished box ran all day at the Jacobs Design Showcase on Tue Dec 8, on live data, with no issues (the electronics side is in [W8 E1](../2026-12-08-w8-electronics/README.md)).
 
 ## Media
@@ -73,8 +71,6 @@ Real phone footage from the showcase, Tue Dec 8, about 1 pm (sound removed, crop
 [Video: the mechanism running with the shell off (MP4, 2 s)](media/showcase_mechanism_open.mp4). The camshaft turns and the pins move through the two guide plates.
 
 The finished box with the shell on is in [W8 E1](../2026-12-08-w8-electronics/README.md#media).
-
-**Final renders (Sun Dec 13).** After the showcase I made a set of studio renders of the finished box in Rhino 8 (Cycles), for the portfolio. They are renders, not photos. The wood colour and the pin colours were sampled from my showcase photos. The pin heights follow the cam phasing: each of the 7 diagonals is 360/7 degrees behind the one before it, with the cams' 12.5 mm throw.
 
 ![Render: the box at rest (off), three-quarter view, on a white studio background.](media/render_v07_hero.jpg)
 

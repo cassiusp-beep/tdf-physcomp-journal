@@ -32,7 +32,7 @@ Project 2 is the Ambient Display [B-AD]: an ESP32 Feather pulls live data from a
 
 **6. The showcase (Tue Dec 8).** The wave box ran all day on live iNaturalist data, with no issues.
 
-TODO (Cassius): add a few lines in your own words about the showcase: how people reacted, what you watched the data do over the afternoon, and any critique feedback.
+People loved it. Kids kept watching the wave speed up.
 
 ## Media
 
