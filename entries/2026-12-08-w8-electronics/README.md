@@ -42,6 +42,8 @@ Real phone footage from the Jacobs Design Showcase, Tue Dec 8 (sound removed).
 
 [Video: the wave running at the showcase, shell on (MP4, 3 s)](media/showcase_wave_running.mp4). Filmed at 11:55 am, during setup. The pins rise and fall along the diagonals on live iNaturalist data.
 
+[Video: the night before, close up (MP4, 63 s)](media/night_before_wave_closeup.mp4). Filmed at 11:59 pm on Mon Dec 7, after the 3V wire fix, with the box running at home before I put it to sleep for the night. The camera moves along the lid so the wave reads across the pins; the picture-in-picture is me on a video call.
+
 Serial log excerpts (network names removed):
 
 ```
